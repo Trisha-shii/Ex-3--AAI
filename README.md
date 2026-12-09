@@ -1,7 +1,7 @@
-<H3>ENTER YOUR NAME</H3>
-<H3>ENTER YOUR REGISTER NO.</H3>
+<H3>ENTER YOUR NAME: TRISHA PRIYADARSHNI PARIDA</H3>
+<H3>ENTER YOUR REGISTER NO: 212224230293</H3>
 <H3>EX. NO.3</H3>
-<H3>DATE:</H3>
+<H3>DATE: 27-Oct-2026</H3>
 <H1 ALIGN =CENTER> Implementation of Approximate Inference in Bayesian Networks
 </H1>
 
@@ -35,12 +35,109 @@
 
 
 ## Program:
-Insert your code here
+```python
+!pip install pgmpy networkx matplotlib
+
+from pgmpy.models import DiscreteBayesianNetwork
+from pgmpy.factors.discrete import TabularCPD
+from pgmpy.sampling import GibbsSampling
+import networkx as nx
+import matplotlib.pyplot as plt
+
+# Define the Bayesian Network structure
+alarm_model = DiscreteBayesianNetwork([
+    ("Burglary", "Alarm"),
+    ("Earthquake", "Alarm"),
+    ("Alarm", "JohnCalls"),
+    ("Alarm", "MaryCalls"),
+])
+
+# Define CPDs
+cpd_burglary = TabularCPD("Burglary", 2, [[0.999], [0.001]])
+cpd_earthquake = TabularCPD("Earthquake", 2, [[0.998], [0.002]])
+cpd_alarm = TabularCPD(
+    "Alarm", 2,
+    [[0.999, 0.71, 0.06, 0.05],
+     [0.001, 0.29, 0.94, 0.95]],
+    evidence=["Burglary", "Earthquake"],
+    evidence_card=[2, 2]
+)
+cpd_johncalls = TabularCPD(
+    "JohnCalls", 2,
+    [[0.95, 0.1],
+     [0.05, 0.9]],
+    evidence=["Alarm"],
+    evidence_card=[2]
+)
+cpd_marycalls = TabularCPD(
+    "MaryCalls", 2,
+    [[0.1, 0.7],
+     [0.9, 0.3]],
+    evidence=["Alarm"],
+    evidence_card=[2]
+)
+
+# Add CPDs to the model
+alarm_model.add_cpds(cpd_burglary, cpd_earthquake, cpd_alarm, cpd_johncalls, cpd_marycalls)
+
+# Verify the model
+print("Bayesian Network Structure:")
+print(alarm_model.check_model())
+
+# Draw the graph (fixed for new matplotlib)
+G = nx.DiGraph()
+nodes = ["Burglary", "Earthquake", "Alarm", "JohnCalls", "MaryCalls"]
+edges = [
+    ("Burglary", "Alarm"),
+    ("Earthquake", "Alarm"),
+    ("Alarm", "JohnCalls"),
+    ("Alarm", "MaryCalls"),
+]
+G.add_nodes_from(nodes)
+G.add_edges_from(edges)
+
+pos = {
+    "Burglary": (0, 0),
+    "Earthquake": (2, 0),
+    "Alarm": (1, -2),
+    "JohnCalls": (0, -4),
+    "MaryCalls": (2, -4),
+}
+
+fig, ax = plt.subplots()
+nx.draw_networkx(
+    G,
+    pos=pos,
+    ax=ax,
+    with_labels=True,
+    node_size=1500,
+    node_color="skyblue",
+    font_size=10,
+    font_weight="bold",
+    arrowsize=20
+)
+plt.title("Bayesian Network: Burglar Alarm Problem")
+plt.axis("off")
+plt.show()
+
+# Gibbs Sampling
+gibbssampler = GibbsSampling(alarm_model)
+num_samples = 10000
+samples = gibbssampler.sample(size=num_samples)
+
+query_variable = "Burglary"
+query_result = samples[query_variable].value_counts(normalize=True)
+print(f"\nApproximate probabilities of {query_variable}:")
+print(query_result)
+
+```
 
 
 
 ## Output:
-<Show your results>
+<img width="418" height="341" alt="image" src="https://github.com/user-attachments/assets/0de2c0a4-3bf3-442d-940f-4e6a2d6742da" />
+<img width="290" height="76" alt="image" src="https://github.com/user-attachments/assets/cdc07069-2045-436f-9291-29519d4ddb08" />
+
 
 ## Result:
 Thus, Gibb's Sampling( Approximate Inference method) is succuessfully implemented using python.
