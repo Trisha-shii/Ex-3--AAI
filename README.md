@@ -135,7 +135,7 @@ print(query_result)
 
 
 ## Output:
-<img width="418" height="341" alt="image" src="https://github.com/user-attachments/assets/0de2c0a4-3bf3-442d-940f-4e6a2d6742da" />
+<img width="418" height="341" alt="image" src="https://github.com/user-attachments/assets/0de2c0a4-3bf3-442d-940f-4e6a2d6742da" /> <br>
 <img width="290" height="76" alt="image" src="https://github.com/user-attachments/assets/cdc07069-2045-436f-9291-29519d4ddb08" />
 
 
